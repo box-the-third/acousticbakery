@@ -37,11 +37,31 @@ export const OFFERING_PHOTOS = [
   },
 ];
 
-/** Party boxes: one photo per category (savory, desserts). */
-export const BOX_PHOTOS: Record<"savory" | "desserts", Photo> = {
-  savory: food("croissant-tray", 900, 794, "A tray of freshly baked croissants", "صينية كرواسون طازج"),
-  desserts: food("dessert-cups", 900, 898, "Trays of layered dessert cups", "صواني أكواب حلويات متعددة الطبقات"),
-};
+/**
+ * Party boxes: Acoustic's own product shots, cropped around the box, in
+ * public/images/boxes. `{id}.webp` is the 16:9 feature photo (1200 x 675) and
+ * `{id}-thumb.webp` the 3:2 list thumbnail (240 x 160). Boxes without a photo
+ * yet are simply missing from this set.
+ */
+const BOXES_WITH_PHOTOS = new Set([
+  "brioche-mini-sandwiches",
+  "focaccia-sandwiches",
+  "mini-croissant-sandwiches",
+  "mini-burger-sandwiches",
+  "mini-choux",
+  "mini-basbousa",
+  "mini-ogaily",
+  "ogaily-basbousa-mix",
+  "mini-brownies",
+  "mini-honey-cake",
+  "mini-tart",
+  "mini-ghraybeh",
+]);
+
+export const boxPhoto = (id: string) =>
+  BOXES_WITH_PHOTOS.has(id)
+    ? { src: `/images/boxes/${id}.webp`, thumb: `/images/boxes/${id}-thumb.webp` }
+    : null;
 
 
 export const AIRLINE_PHOTO = food(

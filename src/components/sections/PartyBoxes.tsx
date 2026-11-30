@@ -1,14 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArrowUpRight, WhatsApp } from "@/components/ui/Icons";
 import { openEnquiry, whatsappLink } from "@/data/site";
 import { asset } from "@/lib/asset";
-import { BOX_PHOTOS } from "@/data/images";
-import { BOX_CATEGORIES } from "@/data/boxes";
+import { boxPhoto } from "@/data/images";
+import { BOX_CATEGORIES, type BoxCategory } from "@/data/boxes";
 
 /**
  * Party boxes are ordered on WhatsApp: tapping a box opens a chat with the box
@@ -53,62 +54,96 @@ export function PartyBoxes() {
           ))}
         </ol>
 
-        {/* Savory and dessert boxes: one photo per category, every box links to ordering */}
+        {/* Savory and dessert boxes: every box links to ordering */}
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {BOX_CATEGORIES.map((category, index) => {
-            const photo = BOX_PHOTOS[category.id];
-            return (
-              <Reveal key={category.id} delay={index * 0.1} className="h-full">
-                <article className="flex h-full flex-col border border-ink/20 bg-paper">
-                  <div className="relative aspect-[16/9] overflow-hidden bg-ink/10">
-                    <Image
-                      src={asset(photo.src)}
-                      alt={photo.alt[locale]}
-                      fill
-                      sizes="(min-width: 1024px) 50vw, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6 sm:p-8">
-                    <div className="flex items-baseline justify-between gap-4 border-b border-ink/25 pb-4">
-                      <h3 className="display-title text-3xl text-ink sm:text-4xl">{category.title[locale]}</h3>
-                      <span className="text-sm font-bold text-ink/50 tabular-nums">{category.boxes.length}</span>
-                    </div>
-                    <ul>
-                      {category.boxes.map((box) => (
-                        <li key={box.id} className="border-b border-ink/15 last:border-b-0">
-                          <a
-                            href={whatsappLink(t.boxes.whatsappMessage.replace("{box}", box.name[locale]))}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group flex items-start justify-between gap-6 py-4"
-                          >
-                            <span>
-                              <span className="block font-display text-xl font-semibold tracking-[-0.02em] text-ink rtl:tracking-normal">
-                                {box.name[locale]}
-                              </span>
-                              {box.flavours ? (
-                                <span className="mt-1 block text-sm leading-relaxed text-ink/65">
-                                  <span className="sr-only">{t.boxes.flavours}: </span>
-                                  {box.flavours.map((flavour) => flavour[locale]).join(" · ")}
-                                </span>
-                              ) : null}
-                            </span>
-                            <span className="mt-1 inline-flex shrink-0 items-center gap-1.5 text-xs font-bold tracking-[0.1em] text-ink/70 uppercase transition-colors group-hover:text-ink rtl:text-sm rtl:tracking-normal">
-                              {t.boxes.order}
-                              <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
-                            </span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+          {BOX_CATEGORIES.map((category, index) => (
+            <Reveal key={category.id} delay={index * 0.1} className="h-full">
+              <CategoryCard category={category} />
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * One category of boxes. The feature photo shows whichever box is hovered or
+ * focused in the list, starting with the first box that has a photo.
+ */
+function CategoryCard({ category }: { category: BoxCategory }) {
+  const { t, locale } = useLanguage();
+  const photographed = category.boxes.filter((box) => boxPhoto(box.id));
+  const [activeId, setActiveId] = useState(photographed[0]?.id);
+
+  return (
+    <article className="flex h-full flex-col border border-ink/20 bg-paper">
+      <div className="relative aspect-[16/9] overflow-hidden bg-[#e4e5ea]">
+        {photographed.map((box) => (
+          <Image
+            key={box.id}
+            src={asset(boxPhoto(box.id)!.src)}
+            alt={box.id === activeId ? box.name[locale] : ""}
+            aria-hidden={box.id !== activeId}
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className={`object-cover transition-opacity duration-500 ${box.id === activeId ? "opacity-100" : "opacity-0"}`}
+          />
+        ))}
+      </div>
+      <div className="flex flex-1 flex-col p-6 sm:p-8">
+        <div className="flex items-baseline justify-between gap-4 border-b border-ink/25 pb-4">
+          <h3 className="display-title text-3xl text-ink sm:text-4xl">{category.title[locale]}</h3>
+          <span className="text-sm font-bold text-ink/50 tabular-nums">{category.boxes.length}</span>
+        </div>
+        <ul>
+          {category.boxes.map((box) => {
+            const photo = boxPhoto(box.id);
+            const show = photo ? () => setActiveId(box.id) : undefined;
+            return (
+              <li key={box.id} className="border-b border-ink/15 last:border-b-0">
+                <a
+                  href={whatsappLink(t.boxes.whatsappMessage.replace("{box}", box.name[locale]))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseEnter={show}
+                  onFocus={show}
+                  className="group flex items-start gap-4 py-4 sm:gap-5"
+                >
+                  <span className="relative block h-12 w-[4.5rem] shrink-0 overflow-hidden bg-[#e4e5ea]">
+                    {photo ? (
+                      <Image src={asset(photo.thumb)} alt="" fill sizes="72px" className="object-cover" />
+                    ) : (
+                      <Image
+                        src={asset("/brand/isotype-slate.webp")}
+                        alt=""
+                        fill
+                        sizes="72px"
+                        className="object-contain p-3 opacity-30"
+                      />
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-xl font-semibold tracking-[-0.02em] text-ink rtl:tracking-normal">
+                      {box.name[locale]}
+                    </span>
+                    {box.flavours ? (
+                      <span className="mt-1 block text-sm leading-relaxed text-ink/65">
+                        <span className="sr-only">{t.boxes.flavours}: </span>
+                        {box.flavours.map((flavour) => flavour[locale]).join(" · ")}
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="mt-1 inline-flex shrink-0 items-center gap-1.5 text-xs font-bold tracking-[0.1em] text-ink/70 uppercase transition-colors group-hover:text-ink rtl:text-sm rtl:tracking-normal">
+                    {t.boxes.order}
+                    <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </article>
   );
 }
