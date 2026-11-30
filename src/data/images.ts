@@ -17,23 +17,26 @@ const food = (name: string, width: number, height: number, en: string, ar: strin
   alt: { en, ar },
 });
 
-/** Offerings: a main photo and a square detail inset per card. */
+/**
+ * Offerings: a close-up of Acoustic's own box photography per card, with the
+ * whole box as the square detail inset.
+ */
 export const OFFERING_PHOTOS = [
   {
-    main: food("almond-croissants", 900, 1182, "Almond croissants stacked on a plate", "كرواسون باللوز مكدّس على طبق"),
-    detail: food("steaming-croissant", 804, 1200, "A warm croissant", "كرواسون دافئ"),
+    main: food("offering-pastries", 900, 857, "A close-up of golden, flaky croissants in an Acoustic box", "لقطة قريبة لكرواسون ذهبي هش في بوكس أكوستيك"),
+    detail: food("offering-pastries-box", 240, 240, "The croissant box", "بوكس الكرواسون"),
   },
   {
-    main: food("dusting-dough", 900, 1048, "Flour sifted over proofing loaves", "دقيق يُنخل فوق أرغفة تتخمّر"),
-    detail: food("kneading-dough", 900, 965, "Hands shaping dough", "أيدٍ تشكّل العجين"),
+    main: food("offering-breads", 900, 857, "A close-up of freshly baked focaccia sandwiches with basil", "لقطة قريبة لساندويتشات فوكاتشيا طازجة مع الريحان"),
+    detail: food("offering-breads-box", 240, 240, "The focaccia box", "بوكس الفوكاتشيا"),
   },
   {
-    main: food("mini-cakes", 900, 1072, "Individual cakes topped with fresh berries", "كعكات فردية مزيّنة بالتوت الطازج"),
-    detail: food("petits-fours", 900, 1136, "Petits fours", "بيتي فور"),
+    main: food("offering-desserts", 900, 857, "A close-up of chocolate and lemon meringue mini tarts", "لقطة قريبة لتارت الشوكولاتة وتارت الليمون بالميرينغ"),
+    detail: food("offering-desserts-box", 240, 240, "The mini tart box", "بوكس التارت الصغير"),
   },
   {
-    main: food("cheesecake-selection", 900, 993, "A selection of mini cheesecakes", "تشكيلة من التشيز كيك الصغير"),
-    detail: food("iced-cinnamon-rolls", 714, 1200, "Iced cinnamon rolls", "لفائف القرفة المزيّنة"),
+    main: food("offering-gifting", 900, 857, "An Acoustic gift box opened over almond ghraybeh", "علبة هدايا أكوستيك مفتوحة على غريبة اللوز"),
+    detail: food("offering-gifting-box", 240, 240, "The ghraybeh gift box", "علبة غريبة اللوز"),
   },
 ];
 
