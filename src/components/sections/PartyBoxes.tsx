@@ -69,27 +69,34 @@ export function PartyBoxes() {
 
 /**
  * One category of boxes. The feature photo shows whichever box is hovered or
- * focused in the list, starting with the first box that has a photo.
+ * focused in the list, starting with the first. A box's large photo is only
+ * loaded once it has been shown, then kept mounted so switching back fades.
  */
 function CategoryCard({ category }: { category: BoxCategory }) {
   const { t, locale } = useLanguage();
-  const photographed = category.boxes.filter((box) => boxPhoto(box.id));
-  const [activeId, setActiveId] = useState(photographed[0]?.id);
+  const [activeId, setActiveId] = useState(category.boxes[0].id);
+  const [shown, setShown] = useState(() => new Set([category.boxes[0].id]));
+  const show = (id: string) => {
+    setActiveId(id);
+    setShown((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
+  };
 
   return (
     <article className="flex h-full flex-col border border-ink/20 bg-paper">
       <div className="relative aspect-[16/9] overflow-hidden bg-[#e4e5ea]">
-        {photographed.map((box) => (
-          <Image
-            key={box.id}
-            src={asset(boxPhoto(box.id)!.src)}
-            alt={box.id === activeId ? box.name[locale] : ""}
-            aria-hidden={box.id !== activeId}
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className={`object-cover transition-opacity duration-500 ${box.id === activeId ? "opacity-100" : "opacity-0"}`}
-          />
-        ))}
+        {category.boxes
+          .filter((box) => shown.has(box.id))
+          .map((box) => (
+            <Image
+              key={box.id}
+              src={asset(boxPhoto(box.id).src)}
+              alt={box.id === activeId ? `${box.name[locale]}, ${box.pieces[locale]}` : ""}
+              aria-hidden={box.id !== activeId}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className={`object-cover transition-opacity duration-500 ${box.id === activeId ? "opacity-100" : "opacity-0"}`}
+            />
+          ))}
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-8">
         <div className="flex items-baseline justify-between gap-4 border-b border-ink/25 pb-4">
@@ -98,44 +105,33 @@ function CategoryCard({ category }: { category: BoxCategory }) {
         </div>
         <ul>
           {category.boxes.map((box) => {
-            const photo = boxPhoto(box.id);
-            const show = photo ? () => setActiveId(box.id) : undefined;
+            const label = `${box.name[locale]} (${box.pieces[locale]})`;
             return (
               <li key={box.id} className="border-b border-ink/15 last:border-b-0">
                 <a
-                  href={whatsappLink(t.boxes.whatsappMessage.replace("{box}", box.name[locale]))}
+                  href={whatsappLink(t.boxes.whatsappMessage.replace("{box}", label))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onMouseEnter={show}
-                  onFocus={show}
+                  onMouseEnter={() => show(box.id)}
+                  onFocus={() => show(box.id)}
                   className="group flex items-start gap-4 py-4 sm:gap-5"
                 >
                   <span className="relative block h-12 w-[4.5rem] shrink-0 overflow-hidden bg-[#e4e5ea]">
-                    {photo ? (
-                      <Image src={asset(photo.thumb)} alt="" fill sizes="72px" className="object-cover" />
-                    ) : (
-                      <Image
-                        src={asset("/brand/isotype-slate.webp")}
-                        alt=""
-                        fill
-                        sizes="72px"
-                        className="object-contain p-3 opacity-30"
-                      />
-                    )}
+                    <Image src={asset(boxPhoto(box.id).thumb)} alt="" fill sizes="72px" className="object-cover" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-display text-xl font-semibold tracking-[-0.02em] text-ink rtl:tracking-normal">
                       {box.name[locale]}
                     </span>
-                    {box.flavours ? (
-                      <span className="mt-1 block text-sm leading-relaxed text-ink/65">
-                        <span className="sr-only">{t.boxes.flavours}: </span>
-                        {box.flavours.map((flavour) => flavour[locale]).join(" · ")}
-                      </span>
-                    ) : null}
+                    <span className="mt-0.5 block text-xs font-bold tracking-[0.08em] text-ink/55 uppercase rtl:text-sm rtl:tracking-normal">
+                      {box.pieces[locale]}
+                    </span>
+                    <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink/65">
+                      {box.description[locale]}
+                    </span>
                   </span>
                   <span className="mt-1 inline-flex shrink-0 items-center gap-1.5 text-xs font-bold tracking-[0.1em] text-ink/70 uppercase transition-colors group-hover:text-ink rtl:text-sm rtl:tracking-normal">
-                    {t.boxes.order}
+                    <span className="max-sm:sr-only">{t.boxes.order}</span>
                     <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
                   </span>
                 </a>

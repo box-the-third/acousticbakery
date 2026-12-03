@@ -65,8 +65,7 @@ export function GET() {
   for (const category of BOX_CATEGORIES) {
     add("", `### ${category.title.en} (${category.title.ar})`);
     for (const box of category.boxes) {
-      const flavours = box.flavours ? `: ${box.flavours.map((f) => f.en).join(", ")}` : "";
-      add(`- ${box.name.en}${flavours}`);
+      add(`- ${box.name.en} (${box.name.ar}), ${box.pieces.en}: ${box.description.en}`);
     }
   }
 
