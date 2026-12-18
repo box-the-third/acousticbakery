@@ -76,6 +76,8 @@ function CategoryCard({ category }: { category: BoxCategory }) {
   const { t, locale } = useLanguage();
   const [activeId, setActiveId] = useState(category.boxes[0].id);
   const [shown, setShown] = useState(() => new Set([category.boxes[0].id]));
+  const formatPrice = (price: number) =>
+    locale === "ar" ? `${price} ${t.menu.currency}` : `${t.menu.currency} ${price}`;
   const show = (id: string) => {
     setActiveId(id);
     setShown((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
@@ -130,9 +132,14 @@ function CategoryCard({ category }: { category: BoxCategory }) {
                       {box.description[locale]}
                     </span>
                   </span>
-                  <span className="mt-1 inline-flex shrink-0 items-center gap-1.5 text-xs font-bold tracking-[0.1em] text-ink/70 uppercase transition-colors group-hover:text-ink rtl:text-sm rtl:tracking-normal">
-                    <span className="max-sm:sr-only">{t.boxes.order}</span>
-                    <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
+                  <span className="mt-1 flex shrink-0 flex-col items-end gap-1.5">
+                    <span className="font-display text-lg font-semibold whitespace-nowrap text-ink tabular-nums">
+                      {formatPrice(box.price)}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.1em] text-ink/70 uppercase transition-colors group-hover:text-ink rtl:text-sm rtl:tracking-normal">
+                      <span className="max-sm:sr-only">{t.boxes.order}</span>
+                      <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
+                    </span>
                   </span>
                 </a>
               </li>
