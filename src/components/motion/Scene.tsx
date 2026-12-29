@@ -58,7 +58,8 @@ export function Scene({ effect, under, children }: SceneProps) {
   const style = useSceneStyle(effect, progress);
 
   return (
-    <div ref={ref} data-scene={effect} className={`relative ${under}`} style={{ perspective: "1400px" }}>
+    // Overlaps the next section by a pixel: heights are fractional, and the seam would show `under`.
+    <div ref={ref} data-scene={effect} className={`relative -mb-px ${under}`} style={{ perspective: "1400px" }}>
       {/* Keyed so that turning motion off drops the inline clip along with the element. */}
       <m.div key={String(motionOk)} style={motionOk ? style : undefined}>{children}</m.div>
     </div>
