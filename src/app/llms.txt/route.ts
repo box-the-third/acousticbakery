@@ -8,6 +8,7 @@ import {
   MAPS_URL,
   PHONE_DISPLAY,
   SITE_URL,
+  TIKTOK_URL,
   WHATSAPP_NUMBER,
 } from "@/data/site";
 
@@ -37,6 +38,7 @@ export function GET() {
     `- Phone: ${PHONE_DISPLAY}`,
     `- WhatsApp: https://wa.me/${WHATSAPP_NUMBER}`,
     `- Instagram: ${INSTAGRAM_URL}`,
+    `- TikTok: ${TIKTOK_URL}`,
     `- Website: ${SITE_URL}/`,
     `- Delivery apps: ${DELIVERY_APPS.map((app) => app.name.en).join(", ")}`,
     "",

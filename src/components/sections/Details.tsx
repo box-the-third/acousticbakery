@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArrowUpRight } from "@/components/ui/Icons";
@@ -33,15 +34,17 @@ export function Details() {
           {PACK_TILES.map((tile, index) => (
             <li key={tile.key} className={tile.wide ? "col-span-2" : ""}>
               <Reveal delay={(index % 4) * 0.06} className="h-full">
-                <figure className="group relative h-full overflow-hidden bg-[#dcdcdc]">
+                <figure data-tilt className="tilt group relative h-full overflow-hidden bg-[#dcdcdc]">
                   <div className={`relative ${tile.wide ? "aspect-[2/1]" : "aspect-square"}`}>
-                    <Image
-                      src={asset(tile.src)}
-                      alt={t.details.items[tile.key]}
-                      fill
-                      sizes={tile.wide ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                    />
+                    <Parallax speed={index % 2 ? 14 : -14} className="absolute -inset-4">
+                      <Image
+                        src={asset(tile.src)}
+                        alt={t.details.items[tile.key]}
+                        fill
+                        sizes={tile.wide ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      />
+                    </Parallax>
                   </div>
                   <figcaption className="absolute start-0 bottom-0 bg-paper px-3 py-2 text-[0.62rem] font-bold tracking-[0.14em] text-ink uppercase rtl:text-xs rtl:tracking-normal">
                     {t.details.items[tile.key]}

@@ -3,10 +3,13 @@
 import Image from "next/image";
 import { AnimatePresence, m } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Chevron, Close } from "@/components/ui/Icons";
+import { Chevron, Close, Instagram, TikTok } from "@/components/ui/Icons";
+import { INSTAGRAM_URL, TIKTOK_HANDLE, TIKTOK_URL } from "@/data/site";
 import { asset } from "@/lib/asset";
 import { GALLERY_PHOTOS, type Photo } from "@/data/images";
 
@@ -42,7 +45,7 @@ function GalleryColumn({
   onOpen: (index: number) => void;
 }) {
   return (
-    <ul className="flex flex-col gap-2 lg:gap-3">
+    <ul className="flex h-full flex-col gap-2 lg:gap-3">
       {column.map(({ photo, index }, position) => {
         const last = position === column.length - 1;
         return (
@@ -76,6 +79,8 @@ function GalleryColumn({
 export function Clients() {
   const { t, dir, locale } = useLanguage();
   const [open, setOpen] = useState<number | null>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback(
@@ -128,8 +133,18 @@ export function Clients() {
           ))}
         </ul>
 
-        <Reveal>
-          <h3 className="eyebrow mt-20 text-ink">{t.clients.gallery}</h3>
+        <Reveal className="mt-20 flex flex-wrap items-center justify-between gap-5">
+          <h3 className="display-title text-3xl text-ink sm:text-4xl">{t.clients.gallery}</h3>
+          <p className="flex flex-wrap items-center gap-2">
+            <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="btn btn-dark" aria-label={`${t.social.tiktok} ${TIKTOK_HANDLE}`}>
+              <TikTok className="size-4" />
+              {t.social.tiktok}
+            </a>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
+              <Instagram className="size-4" />
+              {t.social.instagram}
+            </a>
+          </p>
         </Reveal>
         {/* Balanced masonry: photos keep their natural shape, and the last photo
             in each column stretches so every column ends on one straight line. */}
@@ -138,13 +153,17 @@ export function Clients() {
             <GalleryColumn key={c} column={column} locale={locale} onOpen={setOpen} />
           ))}
         </div>
-        <div className="mt-8 hidden grid-cols-4 gap-3 lg:grid">
+        <div className="mt-14 hidden grid-cols-4 gap-3 lg:grid">
           {desktopColumns.map((column, c) => (
-            <GalleryColumn key={c} column={column} locale={locale} onOpen={setOpen} />
+            <Parallax key={c} speed={[18, 58, 30, 70][c]}>
+              <GalleryColumn column={column} locale={locale} onOpen={setOpen} />
+            </Parallax>
           ))}
         </div>
       </div>
 
+      {/* Rendered on <body>: a moving section would otherwise trap the full-screen layer. */}
+      {mounted ? createPortal(
       <AnimatePresence>
         {open !== null ? (
           <m.div
@@ -152,7 +171,7 @@ export function Clients() {
             role="dialog"
             aria-modal="true"
             aria-label={PHOTOS[open].alt[locale]}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/95 p-4 sm:p-10"
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/95 p-4 sm:p-10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -217,7 +236,8 @@ export function Clients() {
             </button>
           </m.div>
         ) : null}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body) : null}
     </section>
   );
 }

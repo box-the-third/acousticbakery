@@ -1,8 +1,8 @@
 "use client";
 
 import { useLanguage } from "@/i18n/LanguageProvider";
-import { Instagram, WhatsApp } from "@/components/ui/Icons";
-import { INSTAGRAM_URL, WHATSAPP_NUMBER } from "@/data/site";
+import { Instagram, TikTok, WhatsApp } from "@/components/ui/Icons";
+import { INSTAGRAM_URL, TIKTOK_URL, WHATSAPP_NUMBER } from "@/data/site";
 
 /** Square icon buttons for Acoustic's social channels. */
 export function SocialLinks({ tone = "dark" }: { tone?: "light" | "dark" }) {
@@ -10,6 +10,7 @@ export function SocialLinks({ tone = "dark" }: { tone?: "light" | "dark" }) {
   const onDark = tone === "dark";
   const links = [
     { href: INSTAGRAM_URL, label: t.social.instagram, icon: <Instagram /> },
+    { href: TIKTOK_URL, label: t.social.tiktok, icon: <TikTok /> },
     { href: `https://wa.me/${WHATSAPP_NUMBER}`, label: t.social.whatsapp, icon: <WhatsApp /> },
   ];
 

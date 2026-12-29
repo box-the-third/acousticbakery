@@ -1,11 +1,15 @@
 "use client";
 
+import { m, useScroll } from "framer-motion";
+import { useRef } from "react";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Story() {
   const { t } = useLanguage();
+  const lineRef = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: lineRef, offset: ["start 0.75", "end 0.6"] });
 
   return (
     <section id="story" className="bg-paper py-24 sm:py-32">
@@ -33,7 +37,9 @@ export function Story() {
           </div>
 
           {/* Timeline: a vertical rule with square markers */}
-          <ol className="relative border-s border-ink/25 lg:mt-4">
+          <ol ref={lineRef} className="relative border-s border-ink/25 lg:mt-4">
+            {/* A gold string drawn down the years as they are read */}
+            <m.li aria-hidden style={{ scaleY: scrollYProgress }} className="absolute -start-0.5 inset-y-0 w-[3px] origin-top list-none bg-gold" />
             {t.story.timeline.map((entry, index) => (
               <li key={entry.title} className="relative ps-8 pb-11 last:pb-0 sm:ps-12">
                 <span aria-hidden className="absolute -start-[5px] top-2 size-[9px] bg-gold" />

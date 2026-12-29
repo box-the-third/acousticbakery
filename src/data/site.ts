@@ -10,6 +10,9 @@ export const WHATSAPP_NUMBER = "966537859708";
 export const INSTAGRAM_URL = "https://www.instagram.com/acousticbakerysa?obrf=MTh0bWRmdnpkNG5wOA==";
 export const INSTAGRAM_HANDLE = "@acousticbakerysa";
 
+export const TIKTOK_URL = "https://www.tiktok.com/@acousticbakerysa";
+export const TIKTOK_HANDLE = "@acousticbakerysa";
+
 export type DeliveryApp = {
   id: string;
   name: { en: string; ar: string };
@@ -60,8 +63,15 @@ export type EnquiryType = "party" | "airline" | "buffet" | "gifting" | "other";
 
 export const ENQUIRY_EVENT = "acoustic:enquire";
 
-/** Scrolls to the enquiry form and preselects a topic. */
+export const GOTO_EVENT = "acoustic:goto";
+
+/** Moves to a section through the page transition (see SceneNav). */
+export function goTo(id: string) {
+  window.dispatchEvent(new CustomEvent<string>(GOTO_EVENT, { detail: id }));
+}
+
+/** Goes to the enquiry form and preselects a topic. */
 export function openEnquiry(type: EnquiryType) {
   window.dispatchEvent(new CustomEvent<EnquiryType>(ENQUIRY_EVENT, { detail: type }));
-  document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  goTo("enquire");
 }

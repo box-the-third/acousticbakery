@@ -4,6 +4,7 @@ import Image from "next/image";
 import { m, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { useMotionOk } from "@/components/motion/useMotionOk";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArrowUpRight } from "@/components/ui/Icons";
@@ -14,7 +15,11 @@ export function Intro() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
-  const hatY = useTransform(scrollYProgress, [0, 1], ["4%", "-4%"]);
+  const motionOk = useMotionOk();
+  // The hat drops in from above, swings, overshoots a touch and lands, then drifts.
+  const hatY = useTransform(scrollYProgress, [0.12, 0.4, 0.46, 0.52, 1], ["-150%", "7%", "-4%", "2%", "-8%"]);
+  const hatTurn = useTransform(scrollYProgress, [0.12, 0.3, 0.42, 0.5, 1], [-38, 14, -6, 0, 5]);
+  const hatSquash = useTransform(scrollYProgress, [0.36, 0.4, 0.46], [1, 0.93, 1]);
 
   return (
     <section
@@ -25,7 +30,7 @@ export function Intro() {
       {/* The Acoustic chef's hat, cut out of its mockup, as the section background */}
       <m.div
         aria-hidden
-        style={{ y: hatY }}
+        style={motionOk ? { y: hatY, rotate: hatTurn, scaleY: hatSquash, transformOrigin: "50% 100%" } : undefined}
         className="pointer-events-none absolute end-[5%] bottom-[5%] -z-10 w-[72%] sm:w-[56%] lg:end-[3%] lg:bottom-[7%] lg:w-[38%] lg:max-w-[560px]"
       >
         <Image

@@ -1,6 +1,6 @@
 import { menu } from "@/data/menu";
 import { dictionaries } from "@/i18n/dictionary";
-import { BUSINESS, INSTAGRAM_URL, MAPS_URL, PHONE_TEL, SITE_URL } from "@/data/site";
+import { BUSINESS, INSTAGRAM_URL, MAPS_URL, PHONE_TEL, SITE_URL, TIKTOK_URL } from "@/data/site";
 
 /**
  * schema.org JSON-LD describing the business, its menu and catering, so search
@@ -43,7 +43,7 @@ export function StructuredData() {
       opens: BUSINESS.opens,
       closes: BUSINESS.closes,
     },
-    sameAs: [INSTAGRAM_URL, MAPS_URL],
+    sameAs: [INSTAGRAM_URL, TIKTOK_URL, MAPS_URL],
     hasMenu: {
       "@type": "Menu",
       name: "Acoustic Café Menu",
