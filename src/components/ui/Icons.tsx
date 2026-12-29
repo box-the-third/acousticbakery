@@ -97,6 +97,49 @@ export function Instagram({ className = "size-5" }: IconProps) {
   );
 }
 
+/** TikTok glyph: the note, drawn in the same line weight as the other marks. */
+export function TikTok({ className = "size-5" }: IconProps) {
+  return (
+    <svg {...base} strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M13.5 3v12.2a4.3 4.3 0 1 1-4.3-4.3" />
+      <path d="M13.5 3c.3 3.2 2.6 5.3 6 5.5" />
+    </svg>
+  );
+}
+
+export function Plus({ className = "size-4" }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+
+export function Minus({ className = "size-4" }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M5 12h14" />
+    </svg>
+  );
+}
+
+/** A lidded box, for the Party Boxes tab. */
+export function BoxIcon({ className = "size-5" }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M3 8h18v4H3zM5 12v8h14v-8M10 15h4" />
+    </svg>
+  );
+}
+
+export function MenuIcon({ className = "size-5" }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3" />
+    </svg>
+  );
+}
+
 /** WhatsApp glyph: speech bubble with handset. */
 export function WhatsApp({ className = "size-5" }: IconProps) {
   return (

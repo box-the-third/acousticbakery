@@ -11,16 +11,16 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   const links = [
-    { href: "#story", label: t.nav.story },
+    { href: "#boxes", label: t.nav.order },
     { href: "#offerings", label: t.nav.offerings },
     { href: "#menu", label: t.nav.menu },
-    { href: "#boxes", label: t.nav.order },
+    { href: "#story", label: t.nav.story },
     { href: "#catering", label: t.nav.catering },
     { href: "#clients", label: t.nav.clients },
   ];
 
   return (
-    <footer className="bg-ink text-paper">
+    <footer className="relative bg-ink pb-[calc(4rem+env(safe-area-inset-bottom))] text-paper lg:pb-0">
       <div className="container-page py-16 sm:py-20">
         <div className="flex flex-col gap-12 border-b border-cream/20 pb-14 lg:flex-row lg:items-end lg:justify-between">
           <div>

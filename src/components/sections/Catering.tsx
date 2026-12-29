@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArrowUpRight, Plane } from "@/components/ui/Icons";
@@ -32,18 +33,22 @@ export function Catering() {
         {/* Airline catering feature */}
         <Reveal delay={0.1} className="mt-14">
           <article className="grid grid-cols-1 border border-cream/25 lg:grid-cols-2">
-            <div className="relative aspect-[4/5] bg-ink sm:aspect-[4/3] lg:aspect-auto lg:min-h-[40rem]">
-              <Image
-                src={asset(AIRLINE_PHOTO.src)}
-                alt={AIRLINE_PHOTO.alt[locale]}
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
+            <div className="relative aspect-[4/5] overflow-hidden bg-ink sm:aspect-[4/3] lg:aspect-auto lg:min-h-[40rem]">
+              <Parallax speed={-45} className="absolute inset-x-0 -inset-y-14">
+                <Image
+                  src={asset(AIRLINE_PHOTO.src)}
+                  alt={AIRLINE_PHOTO.alt[locale]}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </Parallax>
             </div>
             <div className="flex flex-col p-7 sm:p-10 lg:p-14">
               <p className="flex items-center gap-3 text-gold">
-                <Plane />
+                <span className="animate-fly">
+                  <Plane />
+                </span>
                 <span className="text-xs font-bold tracking-[0.16em] uppercase rtl:text-base rtl:tracking-normal">
                   {airline.label}
                 </span>

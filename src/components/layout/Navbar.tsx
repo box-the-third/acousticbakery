@@ -1,13 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, m } from "framer-motion";
+import { AnimatePresence, m, useScroll } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { asset } from "@/lib/asset";
 import { Close } from "@/components/ui/Icons";
+import { useActiveSection } from "./useActiveSection";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+
+const SECTION_IDS = ["boxes", "offerings", "menu", "catering", "story", "clients", "visit"];
 
 export function Navbar() {
   const { t, dir } = useLanguage();
@@ -15,15 +18,19 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
-    { href: "#story", label: t.nav.story },
+    { href: "#boxes", label: t.nav.order },
     { href: "#offerings", label: t.nav.offerings },
     { href: "#menu", label: t.nav.menu },
-    { href: "#boxes", label: t.nav.order },
     { href: "#catering", label: t.nav.catering },
+    { href: "#story", label: t.nav.story },
     { href: "#clients", label: t.nav.clients },
+    { href: "#visit", label: t.nav.visit },
   ];
 
-  // Transparent over the hero photo, solid paper once the page scrolls.
+  const active = useActiveSection(SECTION_IDS);
+  const { scrollYProgress } = useScroll();
+
+  // Transparent over the hero, solid paper once the page scrolls.
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 40);
     onScroll();
@@ -58,58 +65,55 @@ export function Navbar() {
 
   // The drawer always slides in from the reading-end edge.
   const offscreen = dir === "rtl" ? "-100%" : "100%";
-  const light = !solid;
 
   return (
     <>
       <header
-        className={`animate-drop fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500 ${
-          solid
-            ? "border-ink/15 bg-paper/95 text-ink backdrop-blur-md"
-            : "border-cream/25 bg-transparent text-cream"
+        className={`animate-drop fixed inset-x-0 top-0 z-50 border-b text-ink transition-colors duration-500 ${
+          solid ? "border-ink/15 bg-paper/95 backdrop-blur-md" : "border-transparent bg-transparent"
         }`}
       >
+        {/* Reading progress, drawn as a string along the header */}
+        <m.span
+          aria-hidden
+          style={{ scaleX: scrollYProgress }}
+          className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-ink rtl:origin-right"
+        />
         <nav
           aria-label="Primary"
           className="container-page flex h-18 items-center justify-between gap-6 sm:h-20"
         >
           <a href="#top" className="relative shrink-0" aria-label="Acoustic Bakery & Pâtisserie">
             <Image
-              src={asset("/brand/logo-white.webp")}
+              src={asset("/brand/logo-slate.webp")}
               alt="Acoustic Bakery & Pâtisserie"
               width={900}
               height={86}
               priority
-              className={`h-auto w-40 transition-opacity duration-500 sm:w-56 ${light ? "opacity-100" : "opacity-0"}`}
-            />
-            <Image
-              src={asset("/brand/logo-slate.webp")}
-              alt=""
-              width={900}
-              height={86}
-              className={`absolute inset-0 h-auto w-40 transition-opacity duration-500 sm:w-56 ${light ? "opacity-0" : "opacity-100"}`}
+              className="h-auto w-40 sm:w-56"
             />
           </a>
 
-          <ul className="hidden items-center gap-7 xl:flex">
+          <ul className="hidden items-center gap-6 xl:flex">
             {links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
+                  aria-current={link.href === `#${active}` ? "true" : undefined}
                   className="group relative block py-3 text-[0.7rem] font-semibold tracking-[0.12em] uppercase rtl:text-sm rtl:tracking-normal"
                 >
                   {link.label}
-                  <span className="absolute inset-x-0 bottom-2 h-px origin-[100%_50%] scale-x-0 bg-current opacity-70 transition-transform duration-300 group-hover:origin-[0%_50%] group-hover:scale-x-100" />
+                  <span className="absolute inset-x-0 bottom-2 h-px origin-[100%_50%] scale-x-0 bg-current transition-transform duration-300 group-aria-[current]:scale-x-100 group-hover:origin-[0%_50%] group-hover:scale-x-100" />
                 </a>
               </li>
             ))}
           </ul>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <LanguageSwitch tone={light ? "dark" : "light"} />
+            <LanguageSwitch />
             <a
-              href="#visit"
-              className={`btn hidden !min-h-10 !py-2 sm:inline-flex ${light ? "btn-light" : "btn-dark"}`}
+              href="#boxes"
+              className="btn btn-dark hidden !min-h-10 !py-2 sm:inline-flex"
             >
               {t.nav.cta}
             </a>
@@ -184,7 +188,7 @@ export function Navbar() {
                   closed: {},
                 }}
               >
-                {[...links, { href: "#visit", label: t.nav.visit }].map((link, index) => (
+                {links.map((link, index) => (
                   <m.li
                     key={link.href}
                     variants={{ open: { opacity: 1, y: 0 }, closed: { opacity: 0, y: 14 } }}
@@ -212,7 +216,7 @@ export function Navbar() {
                 </div>
                 <LanguageSwitch tone="dark" />
                 <a
-                  href="#visit"
+                  href="#boxes"
                   onClick={() => setOpen(false)}
                   className="btn btn-light flex-1"
                 >

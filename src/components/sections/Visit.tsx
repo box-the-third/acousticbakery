@@ -1,13 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type FormEvent } from "react";
+import { m, useTransform } from "framer-motion";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useSmoothScroll } from "@/components/motion/useSmoothScroll";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { useMotionOk } from "@/components/motion/useMotionOk";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { VAN_PHOTO } from "@/data/images";
 import { asset } from "@/lib/asset";
-import { ArrowUpRight, Clock, Instagram, MapPin, Phone, Send } from "@/components/ui/Icons";
+import { ArrowUpRight, Clock, Instagram, MapPin, Phone, Send, TikTok } from "@/components/ui/Icons";
 import {
   ENQUIRY_EVENT,
   INSTAGRAM_HANDLE,
@@ -15,6 +18,8 @@ import {
   MAPS_URL,
   PHONE_DISPLAY,
   PHONE_TEL,
+  TIKTOK_HANDLE,
+  TIKTOK_URL,
   whatsappLink,
   type EnquiryType,
 } from "@/data/site";
@@ -26,7 +31,12 @@ const fieldClass =
 const labelClass = "text-[0.68rem] font-bold tracking-[0.14em] text-ink uppercase rtl:text-sm rtl:tracking-normal";
 
 export function Visit() {
-  const { t, locale } = useLanguage();
+  const { t, locale, dir } = useLanguage();
+  const vanRef = useRef<HTMLDivElement>(null);
+  const motionOk = useMotionOk();
+  // The van pulls in as its corner of the section scrolls up.
+  const scrollYProgress = useSmoothScroll({ target: vanRef, offset: ["start end", "end end"] });
+  const vanX = useTransform(scrollYProgress, [0.15, 1], [dir === "rtl" ? "-75%" : "75%", "0%"]);
   const [topic, setTopic] = useState<EnquiryType | "">("");
 
   // Catering buttons elsewhere on the page preselect the topic.
@@ -84,6 +94,15 @@ export function Visit() {
         </a>
       ),
     },
+    {
+      icon: <TikTok />,
+      label: t.social.tiktok,
+      content: (
+        <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" dir="ltr" className="hover:underline">
+          {TIKTOK_HANDLE}
+        </a>
+      ),
+    },
   ];
 
   return (
@@ -95,17 +114,23 @@ export function Visit() {
           to Pantone 9043 C, so it sits in the section with no visible edge. On wide
           screens it sits under the form's side, leaving the address column clear. */}
       <div
+        ref={vanRef}
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 lg:start-auto lg:end-0 lg:w-[62%] lg:max-w-[1000px]"
       >
-        <Image
-          src={asset(VAN_PHOTO.src)}
-          alt=""
-          width={1920}
-          height={1080}
-          sizes="(min-width: 1024px) 62vw, 100vw"
-          className="h-auto w-full"
-        />
+        <m.div
+          style={motionOk ? { x: vanX } : undefined}
+          className="lg:[mask-image:linear-gradient(to_right,transparent,black_9%)]"
+        >
+          <Image
+            src={asset(VAN_PHOTO.src)}
+            alt=""
+            width={1920}
+            height={1080}
+            sizes="(min-width: 1024px) 62vw, 100vw"
+            className="h-auto w-full"
+          />
+        </m.div>
         <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-shell to-transparent" />
       </div>
 

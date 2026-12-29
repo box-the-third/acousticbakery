@@ -15,7 +15,7 @@ type StaggerTextProps = {
 const container: Variants = {
   hidden: {},
   visible: (delay: number) => ({
-    transition: { staggerChildren: 0.07, delayChildren: delay },
+    transition: { staggerChildren: 0.1, delayChildren: delay },
   }),
 };
 
@@ -25,7 +25,7 @@ const word: Variants = {
     opacity: 1,
     y: "0em",
     filter: "blur(0px)",
-    transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 1.3, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -50,7 +50,7 @@ export function StaggerText({
         <span className="sr-only">{text}</span>
         <span aria-hidden>
           {words.map((w, i) => (
-            <span key={`${w}-${i}`} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+            <span key={`${w}-${i}`} className="inline-block overflow-hidden pb-[0.12em] align-bottom rtl:-mb-[0.24em] rtl:pb-[0.36em]">
               <span
                 className="animate-word inline-block"
                 style={{ animationDelay: `${delay + i * 0.05}s` }}
@@ -79,7 +79,7 @@ export function StaggerText({
         {...trigger}
       >
         {words.map((w, i) => (
-          <span key={`${w}-${i}`} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+          <span key={`${w}-${i}`} className="inline-block overflow-hidden pb-[0.12em] align-bottom rtl:-mb-[0.24em] rtl:pb-[0.36em]">
             <m.span className="inline-block will-change-transform" variants={word}>
               {w}
             </m.span>

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { asset } from "@/lib/asset";
@@ -37,13 +38,15 @@ export function Offerings() {
               >
                 <article className="group h-full transition-colors duration-300 hover:bg-cream/[0.06]">
                   <div className="relative aspect-[1.05] overflow-hidden bg-cream/5">
-                    <Image
-                      src={asset(photo.main.src)}
-                      alt={photo.main.alt[locale]}
-                      fill
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                    />
+                    <Parallax speed={index % 2 ? 34 : -22} className="absolute -inset-y-10 inset-x-0">
+                      <Image
+                        src={asset(photo.main.src)}
+                        alt={photo.main.alt[locale]}
+                        fill
+                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover transition-transform duration-1000 group-hover:scale-[1.04]"
+                      />
+                    </Parallax>
                     <div className="absolute end-3 bottom-3 size-20 overflow-hidden border-4 border-ink shadow-[0_8px_20px_rgb(75_88_90/0.35)] transition-transform duration-500 group-hover:-translate-y-1">
                       <Image src={asset(photo.detail.src)} alt="" fill sizes="80px" className="object-cover" />
                     </div>

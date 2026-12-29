@@ -40,17 +40,47 @@ export const OFFERING_PHOTOS = [
   },
 ];
 
-/**
- * Party boxes: Acoustic's own product shots, cropped around the box, in
- * public/images/boxes. Every box in src/data/boxes.ts has both files:
- * `{id}.webp` is the 16:9 feature photo (1200 x 675) and `{id}-thumb.webp`
- * the 3:2 list thumbnail (240 x 160).
- */
-export const boxPhoto = (id: string) => ({
-  src: `/images/boxes/${id}.webp`,
-  thumb: `/images/boxes/${id}-thumb.webp`,
-});
+/** Natural size of each transparent box cut-out, so the page never shifts as they load. */
+const CUTOUT_SIZE: Record<string, [number, number]> = {
+  "almond-snow-ghraybeh-51": [1182, 763],
+  "almond-snow-ghraybeh-58": [1200, 716],
+  "arabic-bites-box": [977, 629],
+  "brownie-bliss-trio-30": [1165, 769],
+  "brownie-bliss-trio-36": [1200, 272],
+  "cheese-platter": [1200, 645],
+  "croissant-box": [1082, 657],
+  "fresh-salad-trio": [1200, 645],
+  "freshly-baked-focaccia-box": [865, 459],
+  "honey-velvet-bites-42": [1200, 721],
+  "honey-velvet-bites-45": [1200, 703],
+  "mini-basbousa-20": [1091, 742],
+  "mini-basbousa-33": [1200, 721],
+  "mini-brioche-selection": [1089, 554],
+  "mini-croissant-collection": [1191, 750],
+  "mini-ogaily-30": [1200, 795],
+  "mini-ogaily-42": [1200, 708],
+  "mini-slider-selection": [1129, 726],
+  "parisian-choux-collection-30": [1075, 721],
+  "parisian-choux-collection-33": [1200, 718],
+  "petite-tart-duet-25": [1200, 651],
+  "petite-tart-duet-36": [1200, 708],
+  "sweet-heritage-collection": [1200, 719],
+};
 
+/**
+ * The same boxes cut out of their backdrop (transparent), in
+ * public/images/boxes/cut: `{id}.webp` for features, `{id}-sm.webp` for cards.
+ */
+export const boxCutout = (id: string) => {
+  const [width, height] = CUTOUT_SIZE[id];
+  return { src: `/images/boxes/cut/${id}.webp`, small: `/images/boxes/cut/${id}-sm.webp`, width, height };
+};
+
+/** Photos the oven-to-storefront sequence moves through, in order. */
+export const JOURNEY_PHOTOS = [
+  food("kneading-dough", 900, 965, "Hands dusting flour over fresh dough", "يدان تنثران الدقيق على عجينة طازجة"),
+  food("croissant-tray", 900, 794, "A tray of golden croissants", "صينية كرواسون ذهبي"),
+];
 
 export const AIRLINE_PHOTO = food(
   "airline-cabin",

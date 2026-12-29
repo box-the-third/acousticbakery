@@ -268,3 +268,37 @@ export const BOX_CATEGORIES: BoxCategory[] = [
     ],
   },
 ];
+
+/** A box as it is shown in the shop: one entry, with every size it comes in. */
+export type BoxProduct = { key: string; category: BoxCategory["id"]; name: Localized; sizes: PartyBox[] };
+
+/** Boxes sold in two sizes become one product with a size choice. */
+export const BOX_PRODUCTS: BoxProduct[] = BOX_CATEGORIES.flatMap((category) => {
+  const products = new Map<string, BoxProduct>();
+  for (const box of category.boxes) {
+    const product = products.get(box.name.en);
+    if (product) product.sizes.push(box);
+    else products.set(box.name.en, { key: box.id, category: category.id, name: box.name, sizes: [box] });
+  }
+  return [...products.values()];
+});
+
+export const ALL_BOXES = BOX_CATEGORIES.flatMap((category) => category.boxes);
+export const boxById = (id: string) => ALL_BOXES.find((box) => box.id === id)!;
+export const LOWEST_BOX_PRICE = Math.min(...ALL_BOXES.map((box) => box.price));
+
+/** Boxes in the opening campaign, then in the scroll showcase. Edit the ids to feature others. */
+export const HERO_BOXES = [
+  "croissant-box",
+  "sweet-heritage-collection",
+  "mini-brioche-selection",
+  "petite-tart-duet-25",
+  "arabic-bites-box",
+].map(boxById);
+export const SHOWCASE_BOXES = [
+  "mini-croissant-collection",
+  "cheese-platter",
+  "parisian-choux-collection-30",
+  "fresh-salad-trio",
+  "petite-tart-duet-36",
+].map(boxById);
