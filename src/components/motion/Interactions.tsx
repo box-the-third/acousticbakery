@@ -24,8 +24,8 @@ export function Interactions() {
       ["--px", "--py"].forEach((name) => el?.style.removeProperty(name));
 
     const chase = () => {
-      at.x += (target.x - at.x) * 0.2;
-      at.y += (target.y - at.y) * 0.2;
+      at.x += (target.x - at.x) * 0.11;
+      at.y += (target.y - at.y) * 0.11;
       follower.style.translate = `${at.x}px ${at.y}px`;
       const moving = Math.abs(target.x - at.x) + Math.abs(target.y - at.y) > 0.3;
       frame = moving ? requestAnimationFrame(chase) : 0;

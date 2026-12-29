@@ -1,7 +1,8 @@
 "use client";
 
-import { m, useScroll, useTransform } from "framer-motion";
+import { m, useTransform } from "framer-motion";
 import { useRef, type ReactNode } from "react";
+import { useSmoothScroll } from "@/components/motion/useSmoothScroll";
 import { useMotionOk } from "./useMotionOk";
 
 type ParallaxProps = {
@@ -17,7 +18,7 @@ type ParallaxProps = {
 export function Parallax({ speed = 40, spin = 0, className, children }: ParallaxProps) {
   const ref = useRef<HTMLDivElement>(null);
   const motionOk = useMotionOk();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const scrollYProgress = useSmoothScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [speed, -speed]);
   const rotate = useTransform(scrollYProgress, [0, 1], [-spin, spin]);
 

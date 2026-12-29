@@ -62,7 +62,7 @@ function GalleryColumn({
                 width={photo.width}
                 height={photo.height}
                 sizes="(min-width: 1024px) 25vw, 50vw"
-                className={`w-full transition-transform duration-700 group-hover:scale-[1.05] ${
+                className={`w-full transition-transform duration-1000 group-hover:scale-[1.05] ${
                   last ? "h-full min-h-40 object-cover" : "h-auto"
                 }`}
               />

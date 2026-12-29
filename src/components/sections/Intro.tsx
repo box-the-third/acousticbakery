@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { m, useScroll, useTransform } from "framer-motion";
+import { m, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { useSmoothScroll } from "@/components/motion/useSmoothScroll";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { useMotionOk } from "@/components/motion/useMotionOk";
 import { Reveal } from "@/components/motion/Reveal";
@@ -14,7 +15,7 @@ import { asset } from "@/lib/asset";
 export function Intro() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
+  const scrollYProgress = useSmoothScroll({ target: sectionRef, offset: ["start end", "end start"] });
   const motionOk = useMotionOk();
   // The hat drops in from above, swings, overshoots a touch and lands, then drifts.
   const hatY = useTransform(scrollYProgress, [0.12, 0.4, 0.46, 0.52, 1], ["-150%", "7%", "-4%", "2%", "-8%"]);

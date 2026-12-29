@@ -42,7 +42,7 @@ export function Details() {
                         alt={t.details.items[tile.key]}
                         fill
                         sizes={tile.wide ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
-                        className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                        className="object-cover transition-transform duration-1000 group-hover:scale-[1.04]"
                       />
                     </Parallax>
                   </div>

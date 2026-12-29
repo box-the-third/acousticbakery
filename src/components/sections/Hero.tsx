@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, m, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, m, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { useSmoothScroll } from "@/components/motion/useSmoothScroll";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { StaggerText } from "@/components/motion/StaggerText";
 import { StringField } from "@/components/motion/StringField";
@@ -13,7 +14,7 @@ import { HERO_BOXES, LOWEST_BOX_PRICE } from "@/data/boxes";
 import { boxCutout } from "@/data/images";
 import { asset } from "@/lib/asset";
 
-const SWAP_MS = 4200;
+const SWAP_MS = 5600;
 
 /** Campaign opening: one party box at a time over playable strings, ready to order. */
 export function Hero() {
@@ -37,7 +38,7 @@ export function Hero() {
   }, [motionOk, chosen, held]);
 
   // Copy, box and strings leave at different speeds.
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const scrollYProgress = useSmoothScroll({ target: sectionRef, offset: ["start start", "end start"] });
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -120]);
   const boxY = useTransform(scrollYProgress, [0, 1], [0, 90]);
   const boxTurn = useTransform(scrollYProgress, [0, 1], [0, -7]);
@@ -89,8 +90,8 @@ export function Hero() {
                 className="absolute inset-0 flex items-center justify-center"
                 initial={{ x: `${side * 70}%`, y: "18%", rotate: side * 16, opacity: 0 }}
                 animate={{ x: "0%", y: "0%", rotate: 0, opacity: 1 }}
-                exit={{ x: `${side * -45}%`, y: "-22%", rotate: side * -12, opacity: 0, transition: { duration: 0.5, ease: [0.6, 0, 0.9, 0.4] } }}
-                transition={{ type: "spring", stiffness: 90, damping: 15, opacity: { duration: 0.25 } }}
+                exit={{ x: `${side * -45}%`, y: "-22%", rotate: side * -12, opacity: 0, transition: { duration: 0.9, ease: [0.5, 0, 0.75, 0.3] } }}
+                transition={{ type: "spring", stiffness: 38, damping: 12, opacity: { duration: 0.5 } }}
               >
                 <Image
                   src={asset(cutout.src)}

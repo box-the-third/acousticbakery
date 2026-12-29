@@ -57,7 +57,8 @@ src/
                        Details (packaging), Catering, Story, Purpose, Clients (gallery), Visit
     motion/            MotionProvider, Reveal, StaggerText, Parallax,
                        Scene (how each section enters), SceneNav (transition per nav link),
-                       StringField (playable strings), Interactions (cursor, tilt, magnetic)
+                       useSmoothScroll (GLIDE sets how slowly
+                       motion follows the scroll), StringField (playable strings), Interactions (cursor, tilt, magnetic)
     three/             StringsVisual (lazy loader), StringsScene (WebGL)
     ui/                SectionHeading, Isotype
   data/boxes.ts        party boxes and prices; HERO_BOXES and SHOWCASE_BOXES pick the featured ones

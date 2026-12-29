@@ -85,7 +85,7 @@
   background: var(--sweep, transparent);
   transform: scaleY(0);
   transform-origin: 50% 0%;
-  transition: transform 0.45s var(--ease-soft);
+  transition: transform 0.7s var(--ease-soft);
 }
 
 .btn:hover::before {
@@ -101,12 +101,13 @@
 .btn,
 .press {
   transition-property: background-color, color, border-color, translate, scale, transform;
-  transition-duration: 0.25s;
+  transition-duration: 0.45s;
+  transition-timing-function: var(--ease-soft);
 }
 
 .tilt {
   transform: perspective(900px) rotateX(calc(var(--py, 0) * -14deg)) rotateY(calc(var(--px, 0) * 16deg));
-  transition: transform 0.35s var(--ease-soft);
+  transition: transform 0.8s var(--ease-soft);
 }
 
 .box-shadow {
@@ -119,7 +120,7 @@
 }
 
 .strings {
-  transition: translate 0.5s var(--ease-soft);
+  transition: translate 1s var(--ease-soft);
   translate: calc(var(--px, 0) * -26px) calc(var(--py, 0) * -18px);
 }
 
@@ -131,7 +132,7 @@
 }
 
 .group:hover .strings {
-  animation: ring 0.5s linear;
+  animation: ring 0.9s ease-out;
 }
 
 .cursor-label {

@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { m, useScroll, useTransform } from "framer-motion";
+import { m, useTransform } from "framer-motion";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useSmoothScroll } from "@/components/motion/useSmoothScroll";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { useMotionOk } from "@/components/motion/useMotionOk";
 import { Reveal } from "@/components/motion/Reveal";
@@ -34,7 +35,7 @@ export function Visit() {
   const vanRef = useRef<HTMLDivElement>(null);
   const motionOk = useMotionOk();
   // The van pulls in as its corner of the section scrolls up.
-  const { scrollYProgress } = useScroll({ target: vanRef, offset: ["start end", "end end"] });
+  const scrollYProgress = useSmoothScroll({ target: vanRef, offset: ["start end", "end end"] });
   const vanX = useTransform(scrollYProgress, [0.15, 1], [dir === "rtl" ? "-75%" : "75%", "0%"]);
   const [topic, setTopic] = useState<EnquiryType | "">("");
 

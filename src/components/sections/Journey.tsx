@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { m, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { m, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
+import { useSmoothScroll } from "@/components/motion/useSmoothScroll";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { useMotionOk } from "@/components/motion/useMotionOk";
 import { JOURNEY_PHOTOS } from "@/data/images";
@@ -30,7 +31,7 @@ export function Journey() {
   const { t, locale } = useLanguage();
   const ref = useRef<HTMLElement>(null);
   const motionOk = useMotionOk();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const scrollYProgress = useSmoothScroll({ target: ref, offset: ["start start", "end end"] });
   const [dough, tray] = JOURNEY_PHOTOS;
 
   const trayClip = useTransform(scrollYProgress, (p) => stripsClip(part(p, 0.12, 0.38)));
@@ -81,7 +82,7 @@ export function Journey() {
   }
 
   return (
-    <section ref={ref} aria-label={t.journey.label} className="relative h-[380svh] bg-ink text-paper">
+    <section ref={ref} aria-label={t.journey.label} className="relative h-[480svh] bg-ink text-paper">
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="absolute inset-x-[6%] inset-y-[16%] overflow-hidden lg:inset-x-[19%]">
           <m.div style={{ scale: doughScale }} className="absolute inset-0">

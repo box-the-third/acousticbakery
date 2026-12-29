@@ -30,18 +30,20 @@ const TRANSITIONS: Record<string, Transition> = {
 };
 
 const PANELS = 5;
-const COVER = 0.42;
-const STAGGER = 0.045;
+const COVER = 0.65;
+const STAGGER = 0.065;
 
-/** Puts a section at the top of the screen. Runs twice because entering sections are still in motion. */
+/** Distance from the top of the page, ignoring transforms: entering sections are still in motion. */
+function pageTop(element: HTMLElement) {
+  let top = 0;
+  for (let el: HTMLElement | null = element; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
+  return top;
+}
+
+/** Puts a section at the top of the screen. */
 function jump(target: HTMLElement) {
-  const place = () => {
-    const inner = target.tagName !== "SECTION";
-    const top = target.id === "top" ? 0 : target.getBoundingClientRect().top + window.scrollY - (inner ? 96 : 0);
-    window.scrollTo({ top, behavior: "instant" });
-  };
-  place();
-  requestAnimationFrame(() => requestAnimationFrame(place));
+  const inner = target.tagName !== "SECTION";
+  window.scrollTo({ top: pageTop(target) - (inner ? 96 : 0), behavior: "instant" });
 }
 
 /** Intercepts in-page links and plays a transition instead of scrolling through everything in between. */
@@ -71,7 +73,7 @@ export function SceneNav() {
           timer = window.setTimeout(() => {
             setActive(null);
             busy.current = false;
-          }, 140);
+          }, 200);
         },
         (COVER + STAGGER * PANELS) * 1000,
       );
@@ -129,7 +131,7 @@ function Curtain({ transition, rtl }: { transition: Transition; rtl: boolean }) 
           exit={{
             ...pose(0, 1 - edge),
             transition: {
-              duration: 0.55,
+              duration: 0.85,
               delay: order(i) * STAGGER,
               ease: [0.76, 0, 0.24, 1],
               originX: { duration: 0 },
@@ -141,8 +143,8 @@ function Curtain({ transition, rtl }: { transition: Transition; rtl: boolean }) 
       <m.span
         className="absolute inset-0 flex items-center justify-center"
         initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1, transition: { duration: 0.3, delay: 0.22 } }}
-        exit={{ opacity: 0, scale: 1.08, transition: { duration: 0.2 } }}
+        animate={{ opacity: 1, scale: 1, transition: { duration: 0.6, delay: 0.45 } }}
+        exit={{ opacity: 0, scale: 1.08, transition: { duration: 0.4 } }}
       >
         <Isotype tone={isotype} className="h-auto w-44 sm:w-60" />
       </m.span>

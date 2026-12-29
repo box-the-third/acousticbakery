@@ -1,7 +1,8 @@
 "use client";
 
-import { m, useScroll } from "framer-motion";
+import { m } from "framer-motion";
 import { useRef } from "react";
+import { useSmoothScroll } from "@/components/motion/useSmoothScroll";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -9,7 +10,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export function Story() {
   const { t } = useLanguage();
   const lineRef = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({ target: lineRef, offset: ["start 0.75", "end 0.6"] });
+  const scrollYProgress = useSmoothScroll({ target: lineRef, offset: ["start 0.75", "end 0.6"] });
 
   return (
     <section id="story" className="bg-paper py-24 sm:py-32">

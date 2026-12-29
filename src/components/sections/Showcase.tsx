@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { m, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { m, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
+import { useSmoothScroll } from "@/components/motion/useSmoothScroll";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { useMotionOk } from "@/components/motion/useMotionOk";
 import { useBoxText, useOrder } from "@/components/order/OrderProvider";
@@ -37,7 +38,7 @@ export function Showcase() {
   const { t } = useLanguage();
   const ref = useRef<HTMLElement>(null);
   const motionOk = useMotionOk();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const scrollYProgress = useSmoothScroll({ target: ref, offset: ["start start", "end end"] });
   const position = useTransform(scrollYProgress, (p) => p * COUNT);
   const background = useTransform(
     position,
@@ -61,7 +62,7 @@ export function Showcase() {
   }
 
   return (
-    <section ref={ref} aria-label={t.showcase.label} className="relative" style={{ height: `${COUNT * 95 + 60}svh` }}>
+    <section ref={ref} aria-label={t.showcase.label} className="relative" style={{ height: `${COUNT * 130 + 60}svh` }}>
       <m.div style={{ backgroundColor: background }} className="sticky top-0 h-svh overflow-hidden">
         {SHOWCASE_BOXES.map((box, i) => (
           <Slide key={box.id} box={box} index={i} position={position} />

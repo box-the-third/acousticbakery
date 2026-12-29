@@ -1,7 +1,8 @@
 "use client";
 
-import { m, useScroll, useTransform, type MotionStyle, type MotionValue } from "framer-motion";
+import { m, useTransform, type MotionStyle, type MotionValue } from "framer-motion";
 import { useRef, type ReactNode } from "react";
+import { useSmoothScroll } from "@/components/motion/useSmoothScroll";
 import { useMotionOk } from "./useMotionOk";
 
 /** How a section takes over from the one before it. Each section on the page uses a different one. */
@@ -51,8 +52,10 @@ const CLIPS: Partial<Record<SceneEffect, (left: number) => string>> = {
 export function Scene({ effect, under, children }: SceneProps) {
   const ref = useRef<HTMLDivElement>(null);
   const motionOk = useMotionOk();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.12"] });
-  const style = useSceneStyle(effect, scrollYProgress);
+  const scrollYProgress = useSmoothScroll({ target: ref, offset: ["start end", "start 0.04"] });
+  // Finish cleanly: the glide's last sliver would show as a hairline at the section edge.
+  const progress = useTransform(scrollYProgress, (p) => (p > 0.995 ? 1 : p));
+  const style = useSceneStyle(effect, progress);
 
   return (
     <div ref={ref} data-scene={effect} className={`relative ${under}`} style={{ perspective: "1400px" }}>

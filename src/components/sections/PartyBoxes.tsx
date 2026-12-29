@@ -78,7 +78,7 @@ export function PartyBoxes() {
                 whileInView={{ opacity: 1, y: 0, rotate: 0 }}
                 viewport={{ once: true, margin: "0px 0px -8% 0px" }}
                 exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.18 } }}
-                transition={{ type: "spring", stiffness: 120, damping: 18, delay: (index % 3) * 0.07 }}
+                transition={{ type: "spring", stiffness: 55, damping: 15, delay: (index % 3) * 0.07 }}
               >
                 <ProductCard product={product} />
               </m.li>
@@ -135,7 +135,7 @@ function ProductCard({ product }: { product: BoxProduct }) {
             initial={{ y: "-60%", rotate: -10, opacity: 0 }}
             animate={{ y: "0%", rotate: 0, opacity: 1 }}
             exit={{ y: "50%", rotate: 8, opacity: 0, transition: { duration: 0.2 } }}
-            transition={{ type: "spring", stiffness: 200, damping: 17 }}
+            transition={{ type: "spring", stiffness: 90, damping: 15 }}
           >
             <span className="tilt flex size-full items-center justify-center">
             <Image
@@ -143,7 +143,7 @@ function ProductCard({ product }: { product: BoxProduct }) {
               alt=""
               width={cutout.width}
               height={cutout.height}
-              className="box-shadow max-h-full w-full object-contain transition-[scale] duration-500 ease-soft group-hover:scale-[1.07]"
+              className="box-shadow max-h-full w-full object-contain transition-[scale] duration-900 ease-soft group-hover:scale-[1.07]"
             />
             </span>
           </m.span>

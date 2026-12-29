@@ -15,7 +15,7 @@ type StaggerTextProps = {
 const container: Variants = {
   hidden: {},
   visible: (delay: number) => ({
-    transition: { staggerChildren: 0.07, delayChildren: delay },
+    transition: { staggerChildren: 0.1, delayChildren: delay },
   }),
 };
 
@@ -25,7 +25,7 @@ const word: Variants = {
     opacity: 1,
     y: "0em",
     filter: "blur(0px)",
-    transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 1.3, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
